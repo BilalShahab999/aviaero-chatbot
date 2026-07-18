@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Aviaero Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 0;
+      }
+
+      .chat-container {
+        max-width: 350px;
+        margin: 50px auto;
+        background: #fff;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        height: 90vh;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.671);
+      }
+
+      .chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .message {
+        margin-bottom: 12px;
+        max-width: 70%;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .user {
+        background: #007bff;
+        color: #fff;
+        margin-left: auto;
+      }
+
+      .bot {
+        background: #e9ecef;
+        color: #333;
+        margin-right: auto;
+      }
+
+      .chat-input {
+        display: flex;
+        border-top: 1px solid #ddd;
+      }
+
+      .chat-input input {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .chat-input button {
+        padding: 0 24px;
+        border: none;
+        background: #007bff;
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .chat-input button:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-container">
+      <%- include('partials/header') %>
+      <div id="chatMessages" class="chat-messages"></div>
+
+      <div class="chat-input">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Type your message..."
+          autocomplete="off"
+        />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script>
+      const chatMessages = document.getElementById('chatMessages');
+      const messageInput = document.getElementById('messageInput');
+
+      function appendMessage(text, sender) {
+        const div = document.createElement('div');
+        div.classList.add('message', sender);
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      async function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        appendMessage(message, 'user');
+        messageInput.value = '';
+
+        const language = document.getElementById('languageSelect').value;
+
+        try {
+          const res = await fetch('/chat/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId: '<%= userId %>',
+              message,
+              conversationId: '<%= conversationId %>',
+              language,
+            }),
+          });
+
+          const data = await res.json();
+          appendMessage(data.reply || 'No response', 'bot');
+        } catch (err) {
+          appendMessage('Error connecting to chatbot', 'bot');
+        }
+      }
+
+      messageInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendMessage();
+      });
+    </script>
+    <select id="languageSelect" style="margin: 10px">
+      <option value="en">English</option>
+      <option value="nl">Dutch</option>
+    </select>
+  </body>
+</html>

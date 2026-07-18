@@ -1,0 +1,90 @@
+/* Chatbot main layout */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chat container */
+.chat-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Messages area */
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Message bubble */
+.message {
+  margin-bottom: 12px;
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* User message */
+.message.user {
+  background: #007bff;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+/* Bot message */
+.message.bot {
+  background: #e9ecef;
+  color: #333333;
+  margin-right: auto;
+}
+
+/* Input area */
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+/* Text input */
+.chat-input input {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Send button */
+.chat-input button {
+  padding: 0 24px;
+  border: none;
+  background: #007bff;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.chat-input button:hover {
+  background: #0056b3;
+}
+
+/* Scrollbar styling (optional) */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
